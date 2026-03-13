@@ -1,10 +1,10 @@
-import {ERROR_MESSAGES} from '../../utils/errorMessages';
-import {ResultSetHeader, RowDataPacket} from 'mysql2';
-import {MediaItem, UserLevel} from 'hybrid-types/DBTypes';
-import promisePool from '../../lib/db';
-import {MessageResponse} from 'hybrid-types/MessageTypes';
-import CustomError from '../../classes/CustomError';
-import {fetchData} from '../../lib/functions';
+import { ERROR_MESSAGES } from '../utils/errorMessages';
+import { ResultSetHeader, RowDataPacket } from 'mysql2';
+import { MediaItem, UserLevel } from 'hybrid-types/DBTypes';
+import promisePool from '../lib/db';
+import { MessageResponse } from 'hybrid-types/MessageTypes';
+import CustomError from '../classes/CustomError';
+import { fetchData } from '../lib/functions';
 
 const uploadPath = process.env.UPLOAD_URL;
 
@@ -79,7 +79,7 @@ const postMedia = async (
     'media_id' | 'created_at' | 'thumbnail' | 'screenshots'
   >,
 ): Promise<MediaItem> => {
-  const {user_id, filename, filesize, media_type, title, description} = media;
+  const { user_id, filename, filesize, media_type, title, description } = media;
   const sql = `INSERT INTO MediaItems (user_id, filename, filesize, media_type, title, description)
                VALUES (?, ?, ?, ?, ?, ?)`;
   const params = [user_id, filename, filesize, media_type, title, description];
@@ -139,7 +139,7 @@ const deleteMedia = async (
   const media = await fetchMediaById(media_id);
 
   if (!media) {
-    return {message: 'Media not found'};
+    return { message: 'Media not found' };
   }
 
   const isOwner = await checkOwnership(media_id, user_id);
@@ -173,17 +173,17 @@ const deleteMedia = async (
   const sql =
     level_name === 'Admin'
       ? connection.format('DELETE FROM MediaItems WHERE media_id = ?', [
-          media_id,
-        ])
+        media_id,
+      ])
       : connection.format(
-          'DELETE FROM MediaItems WHERE media_id = ? AND user_id = ?',
-          [media_id, user_id],
-        );
+        'DELETE FROM MediaItems WHERE media_id = ? AND user_id = ?',
+        [media_id, user_id],
+      );
 
   const [result] = await connection.execute<ResultSetHeader>(sql);
 
   if (result.affectedRows === 0) {
-    return {message: 'Media not deleted'};
+    return { message: 'Media not deleted' };
   }
 
   const options = {
@@ -233,7 +233,7 @@ const fetchMostLikedMedia = async (): Promise<MediaItem> => {
   const stmt = promisePool.format(sql, params);
 
   const [rows] = await promisePool.execute<
-    RowDataPacket[] & MediaItem[] & {likes_count: number}
+    RowDataPacket[] & MediaItem[] & { likes_count: number }
   >(stmt);
 
   if (!rows.length) {

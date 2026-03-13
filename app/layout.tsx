@@ -4,6 +4,8 @@ import './globals.css';
 import Link from 'next/link';
 import {getSession} from '@/lib/authActions';
 
+export const runtime = 'nodejs';
+
 const geistSans = Geist({
   variable: '--font-geist-sans',
   subsets: ['latin'],

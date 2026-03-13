@@ -33,8 +33,7 @@ export async function login(formData: FormData) {
 
     const expires = new Date(Date.now() + SEVEN_DAYS_MS);
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const cookieStore = cookies() as any;
+    const cookieStore = await cookies();
     cookieStore.set("session", session, {
         expires,
         httpOnly: true,
@@ -42,14 +41,12 @@ export async function login(formData: FormData) {
 }
 
 export async function logout() {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const cookieStore = cookies() as any;
+    const cookieStore = await cookies();
     cookieStore.set("session", "", { expires: new Date(0) });
 }
 
 export async function getSession(): Promise<TokenContent | null> {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const cookieStore = cookies() as any;
+    const cookieStore = await cookies();
     const token = cookieStore.get("session")?.value;
     if (!token) return null;
 

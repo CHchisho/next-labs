@@ -1,9 +1,9 @@
-import {ResultSetHeader, RowDataPacket} from 'mysql2';
-import {Rating} from 'hybrid-types/DBTypes';
-import promisePool from '../../lib/db';
-import {MessageResponse} from 'hybrid-types/MessageTypes';
-import CustomError from '../../classes/CustomError';
-import {ERROR_MESSAGES} from '../../utils/errorMessages';
+import { ResultSetHeader, RowDataPacket } from 'mysql2';
+import { Rating } from 'hybrid-types/DBTypes';
+import promisePool from '../lib/db';
+import { MessageResponse } from 'hybrid-types/MessageTypes';
+import CustomError from '../classes/CustomError';
+import { ERROR_MESSAGES } from '../utils/errorMessages';
 
 // Request a list of ratings
 const fetchAllRatings = async (): Promise<Rating[]> => {
@@ -26,7 +26,7 @@ const fetchAverageRatingByMediaId = async (
   media_id: number,
 ): Promise<number> => {
   const [rows] = await promisePool.execute<
-    RowDataPacket[] & {averageRating: number}[]
+    RowDataPacket[] & { averageRating: number }[]
   >(
     'SELECT AVG(rating_value) as averageRating FROM Ratings WHERE media_id = ?',
     [media_id],
@@ -72,7 +72,7 @@ const postRating = async (
 
     if (rating_value === 0) {
       await connection.commit();
-      return {message: 'Rating deleted'};
+      return { message: 'Rating deleted' };
     }
 
     const [ratingResult] = await connection.execute<ResultSetHeader>(
@@ -85,7 +85,7 @@ const postRating = async (
     }
 
     await connection.commit();
-    return {message: 'Rating added'};
+    return { message: 'Rating added' };
   } catch (error) {
     await connection.rollback();
     throw error;
@@ -109,7 +109,7 @@ const deleteRating = async (
     throw new CustomError(ERROR_MESSAGES.RATING.NOT_DELETED, 404);
   }
 
-  return {message: 'Rating deleted'};
+  return { message: 'Rating deleted' };
 };
 
 export {

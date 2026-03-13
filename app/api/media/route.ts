@@ -5,12 +5,13 @@ import {cookies} from 'next/headers';
 import {NextRequest, NextResponse} from 'next/server';
 import {getSession} from '@/lib/authActions';
 
+export const runtime = 'nodejs';
+
 export async function POST(request: NextRequest) {
     try {
         const formData = await request.formData();
 
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const cookieStore = cookies() as any;
+        const cookieStore = await cookies();
         const token = cookieStore.get('session')?.value;
         if (!token) {
             return new NextResponse('Not authenticated', {status: 401});

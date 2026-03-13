@@ -1,11 +1,11 @@
-import {ERROR_MESSAGES} from './../../utils/errorMessages';
-import {ResultSetHeader, RowDataPacket} from 'mysql2';
-import {MediaItem, Tag, TagResult} from 'hybrid-types/DBTypes';
-import promisePool from '../../lib/db';
-import {MessageResponse} from 'hybrid-types/MessageTypes';
-import CustomError from '../../classes/CustomError';
+import { ERROR_MESSAGES } from '../utils/errorMessages';
+import { ResultSetHeader, RowDataPacket } from 'mysql2';
+import { MediaItem, Tag, TagResult } from 'hybrid-types/DBTypes';
+import promisePool from '../lib/db';
+import { MessageResponse } from 'hybrid-types/MessageTypes';
+import CustomError from '../classes/CustomError';
 
-const uploadPath = process.env.UPLOAD_URL;
+const uploadPath = process.env.UPLOAD_URL ?? '';
 const BASE_MEDIA_QUERY = `
   SELECT
     MediaItems.media_id,
@@ -107,7 +107,7 @@ const postTag = async (
     throw new CustomError(ERROR_MESSAGES.TAG.NOT_CREATED, 500);
   }
 
-  return {message: 'Tag added'};
+  return { message: 'Tag added' };
 };
 
 // Request a list of tags by media item id
@@ -143,7 +143,7 @@ const deleteTag = async (id: number): Promise<MessageResponse> => {
     }
 
     await connection.commit();
-    return {message: 'Tag deleted'};
+    return { message: 'Tag deleted' };
   } catch (error) {
     await connection.rollback();
     throw error;
@@ -186,7 +186,7 @@ const deleteTagFromMedia = async (
     throw new CustomError(ERROR_MESSAGES.TAG.NOT_DELETED, 404);
   }
 
-  return {message: 'Tag deleted from media item'};
+  return { message: 'Tag deleted from media item' };
 };
 
 const deleteTagFromMediaById = async (
@@ -213,7 +213,7 @@ const deleteTagFromMediaById = async (
     throw new CustomError(ERROR_MESSAGES.TAG.NOT_DELETED, 404);
   }
 
-  return {message: 'Tag deleted from media item'};
+  return { message: 'Tag deleted from media item' };
 };
 
 export {

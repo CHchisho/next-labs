@@ -1,9 +1,9 @@
-import {ResultSetHeader, RowDataPacket} from 'mysql2';
-import {Like, UserLevel} from 'hybrid-types/DBTypes';
-import promisePool from '../../lib/db';
-import {MessageResponse} from 'hybrid-types/MessageTypes';
-import CustomError from '../../classes/CustomError';
-import {ERROR_MESSAGES} from '../../utils/errorMessages';
+import { ResultSetHeader, RowDataPacket } from 'mysql2';
+import { Like, UserLevel } from 'hybrid-types/DBTypes';
+import promisePool from '../lib/db';
+import { MessageResponse } from 'hybrid-types/MessageTypes';
+import CustomError from '../classes/CustomError';
+import { ERROR_MESSAGES } from '../utils/errorMessages';
 
 // Request a list of likes
 const fetchAllLikes = async (): Promise<Like[]> => {
@@ -26,7 +26,7 @@ const fetchLikesByMediaId = async (id: number): Promise<Like[]> => {
 // Request a count of likes by media item id
 const fetchLikesCountByMediaId = async (id: number): Promise<number> => {
   const [rows] = await promisePool.execute<
-    RowDataPacket[] & {likesCount: number}[]
+    RowDataPacket[] & { likesCount: number }[]
   >('SELECT COUNT(*) as likesCount FROM Likes WHERE media_id = ?', [id]);
   return rows[0].likesCount;
 };
@@ -63,7 +63,7 @@ const postLike = async (
     throw new CustomError(ERROR_MESSAGES.LIKE.NOT_CREATED, 500);
   }
 
-  return {message: 'Like added'};
+  return { message: 'Like added' };
 };
 
 // Delete a like
@@ -87,7 +87,7 @@ const deleteLike = async (
     throw new CustomError(ERROR_MESSAGES.LIKE.NOT_DELETED, 400);
   }
 
-  return {message: 'Like deleted'};
+  return { message: 'Like deleted' };
 };
 
 const fetchLikeByMediaIdAndUserId = async (

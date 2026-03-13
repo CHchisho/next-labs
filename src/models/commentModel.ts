@@ -1,9 +1,9 @@
-import {ResultSetHeader, RowDataPacket} from 'mysql2';
-import {Comment, UserLevel} from 'hybrid-types/DBTypes';
-import promisePool from '../../lib/db';
-import {MessageResponse} from 'hybrid-types/MessageTypes';
-import CustomError from '../../classes/CustomError';
-import {ERROR_MESSAGES} from '../../utils/errorMessages';
+import { ResultSetHeader, RowDataPacket } from 'mysql2';
+import { Comment, UserLevel } from 'hybrid-types/DBTypes';
+import promisePool from '../lib/db';
+import { MessageResponse } from 'hybrid-types/MessageTypes';
+import CustomError from '../classes/CustomError';
+import { ERROR_MESSAGES } from '../utils/errorMessages';
 
 // Request a list of comments
 const fetchAllComments = async (): Promise<Comment[]> => {
@@ -31,7 +31,7 @@ const fetchCommentsByMediaId = async (id: number): Promise<Comment[]> => {
 // Request a count of comments by media item id
 const fetchCommentsCountByMediaId = async (id: number): Promise<number> => {
   const [rows] = await promisePool.execute<
-    RowDataPacket[] & {commentsCount: number}[]
+    RowDataPacket[] & { commentsCount: number }[]
   >('SELECT COUNT(*) as commentsCount FROM Comments WHERE media_id = ?', [id]);
   return rows[0].commentsCount;
 };
@@ -73,7 +73,7 @@ const postComment = async (
   if (result.affectedRows === 0) {
     throw new CustomError(ERROR_MESSAGES.COMMENT.NOT_CREATED, 500);
   }
-  return {message: 'Comment added'};
+  return { message: 'Comment added' };
 };
 
 // Update a comment
@@ -100,7 +100,7 @@ const updateComment = async (
   if (result.affectedRows === 0) {
     throw new CustomError(ERROR_MESSAGES.COMMENT.NOT_UPDATED, 404);
   }
-  return {message: 'Comment updated'};
+  return { message: 'Comment updated' };
 };
 
 // Delete a comment
@@ -122,7 +122,7 @@ const deleteComment = async (
   if (result.affectedRows === 0) {
     throw new CustomError(ERROR_MESSAGES.COMMENT.NOT_DELETED, 404);
   }
-  return {message: 'Comment deleted'};
+  return { message: 'Comment deleted' };
 };
 
 export {
